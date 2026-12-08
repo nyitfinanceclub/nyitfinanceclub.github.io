@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Finance Ledger — Vol. 1, Issue 3 · November 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1f2e; --ink-soft: #3d4657; --ink-muted: #6b7684;
+    --primary: #0066cc; --primary-light: #e6f0ff;
+    --paper: #ffffff; --paper-dark: #f5f7fa;
+    --white: #ffffff; --rule: #e0e6f0; --rule-heavy: #1a1f2e;
+    --green: #10b981; --red: #ef4444; --blue: #0066cc;
+    --gold: #f59e0b; --gold-light: #fef3e2;
+    --radius: 6px; --max: 820px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.65; padding-top: env(safe-area-inset-top,0px); padding-bottom: env(safe-area-inset-bottom,0px); font-weight: 400; }
+
+  /* TOPBAR */
+  .topbar { background: #1a1f2e; color: #6b7684; font-size: 12px; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #e0e6f0; }
+  .topbar-links { display: flex; gap: 20px; }
+  .topbar-links a { color: #0066cc; font-size: 12px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .topbar-links a:hover { color: #0052a3; }
+
+  /* MASTHEAD */
+  .masthead { max-width: var(--max); margin: 0 auto; padding: 32px 24px 20px; text-align: center; border-bottom: 2px solid var(--rule); background: var(--paper); }
+  .masthead-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+  .masthead-name { font-family: 'Libre Baskerville', serif; font-size: clamp(42px,8vw,56px); font-weight: 700; line-height: 1.1; letter-spacing: -0.5px; color: var(--ink); }
+  .home-link { display: inline-block; text-decoration: none; cursor: pointer; transition: opacity .15s; }
+  .home-link:hover { opacity: .8; }
+  .home-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
+  .masthead-name em { font-style: italic; color: var(--primary); }
+  .masthead-rule { border: none; border-top: 1px solid var(--rule); margin: 14px 0 12px; }
+  .masthead-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); flex-wrap: wrap; gap: 8px; }
+  .masthead-badge { background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: var(--radius); }
+
+  /* SHAREBAR */
+  .sharebar-wrap { background: var(--paper-dark); border-bottom: 1px solid var(--rule); }
+  .sharebar { max-width: var(--max); margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sharebar-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .share-btn { font-size: 12px; font-weight: 600; padding: 6px 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white); color: var(--ink); cursor: pointer; transition: all 0.2s; }
+  .share-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .sub-form { display: flex; gap: 8px; margin-left: auto; }
+  .sub-form input { font-size: 13px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--white); color: var(--ink); width: 180px; }
+  .sub-form button { font-size: 12px; font-weight: 600; padding: 6px 16px; background: var(--primary); color: white; border: none; border-radius: var(--radius); cursor: pointer; transition: background 0.2s; }
+  .sub-form button:hover { background: #0052a3; }
+
+  /* NAV */
+  .nav-wrap { border-bottom: 2px solid var(--rule); background: var(--paper); }
+  .nav-inner { max-width: var(--max); margin: 0 auto; padding: 0 24px; display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-item { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 12px 16px; color: var(--ink-muted); cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+  .nav-item:hover { color: var(--ink); }
+  .nav-item.on { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* MAIN */
+  .main { max-width: var(--max); margin: 0 auto; padding: 26px 20px 40px; }
+
+  /* SECTION */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 32px 0 18px; }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-head-text { font-family: 'Libre Baskerville', serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; white-space: nowrap; color: var(--ink); }
+  .sec-head-line { flex: 1; height: 1px; background: var(--rule-heavy); }
+
+  /* TICKER */
+  /* TICKER ANIMATION */
+  @keyframes tickerScroll {
+    0% { 
+      transform: translateX(0); 
+    }
+    100% { 
+      transform: translateX(-50%); 
+    }
+  }
+  
+  @keyframes tickerBlink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+  
+  .ticker-strip { 
+    background: #111820; 
+    padding: 8px 16px; 
+    border-radius: 4px; 
+    display: flex; 
+    gap: 24px; 
+    overflow: hidden; 
+    margin-bottom: 26px; 
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  
+  .ticker-strip::-webkit-scrollbar { 
+    display: none; 
+  }
+  
+  .ticker-items { 
+    display: flex; 
+    gap: 24px;
+    min-width: max-content;
+    animation: tickerScroll 75s linear infinite;
+    will-change: transform;
+  }
+  
+  .ticker-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    white-space: nowrap;
+    flex-shrink: 0;
+    animation: tickerBlink 3s ease-in-out infinite;
+  }
+  
+  .ticker-item:nth-child(2) { animation-delay: 0.3s; }
+  .ticker-item:nth-child(3) { animation-delay: 0.6s; }
+  .ticker-item:nth-child(4) { animation-delay: 0.9s; }
+  .ticker-item:nth-child(5) { animation-delay: 1.2s; }
+  .ticker-item:nth-child(6) { animation-delay: 1.5s; }
+  .ticker-item:nth-child(7) { animation-delay: 1.8s; }
+  .ticker-item:nth-child(8) { animation-delay: 2.1s; }
+  .ticker-item:nth-child(n+9) { animation-delay: 0s; }
+  .ticker-sym { font-size: 11px; font-weight: 700; color: var(--gold); }
+  .ticker-val { font-size: 12px; color: #c8d8e8; }
+  .ticker-chg { font-size: 11px; font-weight: 600; }
+  .up { color: #4caf80; } .dn { color: #e05555; } .fl { color: #8899aa; }
+
+  /* LEAD GRID */
+  .lead-grid { display: grid; grid-template-columns: 1fr 260px; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
+  .lead-kicker { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+  .lead-headline { font-family: 'Libre Baskerville', serif; font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 14px; color: var(--ink); }
+  .lead-deck { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: 15px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 16px; }
+  .lead-body { font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
+  .lead-body p + p { margin-top: 10px; }
+  .lead-byline { font-size: 11px; color: var(--ink-muted); margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .lead-byline strong { color: var(--gold); }
+
+  /* SIDEBAR */
+  .sidebar-head { font-family: 'Libre Baskerville', serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-bottom: 2px solid var(--rule-heavy); padding-bottom: 6px; margin-bottom: 12px; }
+  .brief { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .brief:last-child { border-bottom: none; }
+  .brief-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .brief-title { font-family: 'Libre Baskerville', serif; font-size: 13.5px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
+  .brief-body { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* MARKETS DEEP DIVE */
+  .markets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .mcard { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+  .mcard-title { font-family: 'Libre Baskerville', serif; font-size: 15px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .mcard-title .mcard-icon { font-size: 16px; }
+  .mcard-stat { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+  .mcard-stat:last-of-type { border-bottom: none; }
+  .mcard-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .mcard-value { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .mcard-chg { font-size: 11px; font-weight: 600; }
+  .mcard-desc { font-size: 12px; color: var(--ink-muted); margin-top: 12px; line-height: 1.6; padding-top: 10px; border-top: 1px solid var(--rule); }
+  .mcard-btn { display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 600; padding: 5px 14px; border: 1px solid var(--rule-heavy); border-radius: 2px; color: var(--ink); cursor: pointer; background: transparent; }
+  .mcard-btn:hover { background: var(--gold-light); }
+
+  /* BREAKING NEWS BANNER */
+  .breaking { background: #c0392b; color: white; padding: 10px 20px; border-radius: var(--radius); margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px; }
+  .breaking-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; background: white; color: #c0392b; padding: 2px 8px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .breaking-text { font-size: 13px; font-weight: 500; line-height: 1.5; }
+
+  /* STORY CARDS */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .story-card { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 18px; }
+  .story-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .story-title { font-family: 'Libre Baskerville', serif; font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .story-body { font-size: 12.5px; color: var(--ink-soft); line-height: 1.65; }
+  .story-source { font-size: 10px; color: var(--ink-muted); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
+
+  /* OPPORTUNITY CARDS */
+  .opp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 4px; }
+  .opp-card { border: 1px solid var(--rule); border-radius: var(--radius); padding: 14px 16px; background: var(--white); }
+  .opp-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .opp-title { font-family: 'Libre Baskerville', serif; font-size: 13px; font-weight: 700; line-height: 1.3; margin-bottom: 5px; }
+  .opp-sub { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* CLUB UPDATE */
+  .update-box { background: var(--gold-light); border-left: 3px solid var(--gold); padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; }
+  .update-title { font-family: 'Libre Baskerville', serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .update-body { font-size: 13px; color: var(--ink-soft); line-height: 1.72; }
+  .event-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .event-row:last-child { border-bottom: none; }
+  .event-date { background: var(--ink); color: var(--gold); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; }
+  .event-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .event-loc { font-size: 11.5px; color: var(--ink-muted); }
+
+  /* SPOTLIGHT */
+  .spotlight { display: flex; gap: 16px; align-items: flex-start; background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Libre Baskerville', serif; font-size: 18px; font-weight: 700; color: var(--white); flex-shrink: 0; }
+  .spot-name { font-family: 'Libre Baskerville', serif; font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+  .spot-role { font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .spot-bio { font-size: 13px; color: var(--ink-soft); line-height: 1.72; }
+/* TIP */
+.tip-box {
+  background: #17202a;
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.tip-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 60px;
+  font-weight: 700;
+  font-style: italic;
+  color: #d4af37;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tip-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #d4af37;
+  margin-bottom: 8px;
+}
+
+.tip-text {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #e5e7eb;
+  line-height: 1.72;
+}
+  /* SOURCES */
+  .sources-bar { background: var(--paper-dark); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 18px; margin-top: 28px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .sources-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-muted); }
+  .source-tag { font-size: 11px; font-weight: 500; padding: 3px 10px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-soft); background: var(--white); }
+
+  /* FOOTER */
+  .footer { background: #1a1f2e; margin-top: 40px; padding: 24px 24px; border-top: 1px solid var(--rule); }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-brand { font-family: 'Libre Baskerville', serif; font-size: 18px; font-style: italic; color: var(--primary); }
+  .footer-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: 12px; color: var(--primary); text-decoration: none; font-weight: 500; transition: opacity 0.2s; }
+  .footer-links a:hover { opacity: 0.8; }
+
+
+  /* CLICKABLE BRIEFS */
+  .brief-link { display: block; color: var(--ink); text-decoration: none; cursor: pointer; }
+  .brief-link:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .brief-more { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--gold); text-decoration: none; }
+  .brief-more:hover { text-decoration: underline; }
+  .brief-link:focus-visible, .brief-more:focus-visible, .back-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+  /* FULL ARTICLE VIEW */
+  .article { max-width: 660px; margin: 0 auto; }
+  .back-btn { display: inline-block; font-size: 12px; font-weight: 600; padding: 6px 14px; border: 1px solid var(--rule-heavy); border-radius: 2px; background: var(--white); color: var(--ink); cursor: pointer; margin-bottom: 22px; }
+  .back-btn:hover { background: var(--gold-light); }
+  .article-kicker { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .article-headline { font-family: 'Libre Baskerville', serif; font-size: clamp(24px,5vw,32px); font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+  .article-deck { font-family: 'Libre Baskerville', serif; font-style: italic; font-size: 15.5px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 14px; }
+  .article-byline { font-size: 11px; color: var(--ink-muted); padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 20px; }
+  .article-byline strong { color: var(--gold); }
+  .article-body { font-size: 15px; color: var(--ink-soft); line-height: 1.85; }
+  .article-body p + p { margin-top: 14px; }
+  .article-body h3 { font-family: 'Libre Baskerville', serif; font-size: 17px; color: var(--ink); margin: 26px 0 10px; }
+  .article-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 10px; margin: 20px 0; }
+  .article-stat { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; }
+  .article-stat-val { font-family: 'Libre Baskerville', serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .article-stat-label { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+  .article-callout { background: var(--gold-light); border-left: 3px solid var(--gold); padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; margin-top: 24px; }
+  .article-callout-title { font-family: 'Libre Baskerville', serif; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .article-callout p { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
+  .article-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+  .article-nav a { font-size: 12px; font-weight: 600; color: var(--gold); text-decoration: none; cursor: pointer; }
+  .article-nav a:hover { text-decoration: underline; }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .lead-grid, .markets-grid, .story-grid { grid-template-columns: 1fr; }
+    .sidebar { border-top: 1px solid var(--rule); padding-top: 18px; }
+    .opp-grid { grid-template-columns: 1fr; }
+    .tip-box { flex-direction: column; gap: 6px; }
+    .sub-form { display: none; }
+    .masthead-meta { justify-content: center; flex-direction: column; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #e5e7eb; --ink-soft: #9ca3af; --ink-muted: #6b7280;
+      --primary: #60a5fa;
+      --paper: #111827; --paper-dark: #1f2937; 
+      --white: #1f2937; --rule: #374151;
+    }
+
+    .topbar {
+      background: #0f172a;
+      border-bottom-color: #374151;
+    }
+
+    .topbar-links a {
+      color: #60a5fa;
+    }
+
+    .masthead {
+      border-bottom-color: #374151;
+    }
+
+    .masthead-name em {
+      color: #60a5fa;
+    }
+
+    body {
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    .nav-wrap {
+      border-bottom-color: #374151;
+    }
+
+    .nav-item.on {
+      color: #60a5fa;
+      border-bottom-color: #60a5fa;
+    }
+
+    .footer {
+      background: #0f172a;
+      border-top-color: #374151;
+    }
+
+    .footer-brand,
+    .footer-links a {
+      color: #60a5fa;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>New York Institute of Technology &nbsp;·&nbsp; School of Management &nbsp;·&nbsp; Tuesday, December 1, 2026</span>
+  <div class="topbar-links">
+    <a href="https://campusgroups.com/clubs/finance-club-nyc" target="_blank">Campus Groups</a>
+    <a href="https://instagram.com/nyitfinanceclub" target="_blank">Instagram</a>
+    <a href="https://discord.gg/p4aPgcM6g" target="_blank">Discord</a>
+  </div>
+</div>
+
+<div class="masthead">
+  <div class="masthead-eyebrow">Finance Club NYC — Official Monthly Publication</div>
+  <a href="#top-stories" class="masthead-name home-link" onclick="goHome(event)" title="Go to Top Stories">The Finance <em>Ledger</em></a>
+  <hr class="masthead-rule">
+  <div class="masthead-meta">
+    <span>Vol. 1 &nbsp;·&nbsp; Issue 3 &nbsp;·&nbsp; November 2026</span>
+    <span class="masthead-badge">Digital Edition</span>
+    <span>Free &nbsp;·&nbsp; Published Monthly</span>
+  </div>
+</div>
+
+<div class="sharebar-wrap">
+  <div class="sharebar">
+    <span class="sharebar-label">Share:</span>
+    <button class="share-btn" onclick="navigator.clipboard.writeText(window.location.href).then(()=>{this.textContent='Copied ✓';setTimeout(()=>{this.textContent='Copy link'},2000)})">Copy link</button>
+    <button class="share-btn" onclick="window.location.href='mailto:?subject=The Finance Ledger - Finance Club NYC&body=Check out the latest issue of The Finance Ledger (Finance Club NYC monthly newsletter):%0A%0A' + window.location.href">Email</button>
+    <button class="share-btn" onclick="window.open('https://wa.me/?text=The Finance Ledger - Finance Club NYC monthly newsletter: ' + window.location.href, '_blank')">WhatsApp</button>
+    <div class="sub-form">
+      <input type="email" placeholder="your@nyit.edu" id="sub-email" onkeypress="if(event.key==='Enter') { document.querySelector('.sub-form button').click(); }">
+      <button onclick="const email = document.getElementById('sub-email').value; if(email && email.includes('@')) { window.location.href='mailto:financenyc@nyit.edu?subject=Newsletter Subscription&body=Subscribe this email: ' + email; this.textContent='Subscribed ✓'; setTimeout(()=>{this.textContent='Subscribe'},2000); document.getElementById('sub-email').value=''; } else { alert('Please enter a valid email address'); }">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <div class="nav-item on" onclick="showPage('top-stories',this)">Top Stories</div>
+    <div class="nav-item" onclick="showPage('markets',this)">Markets</div>
+    <div class="nav-item" onclick="showPage('opportunities',this)">Opportunities</div>
+    <div class="nav-item" onclick="showPage('club-events',this)">Club Events</div>
+    <div class="nav-item" onclick="showPage('spotlight',this)">Spotlight</div>
+    <div class="nav-item" onclick="showPage('finance-tip',this)">Finance Tip</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══════════════════ TOP STORIES ═══════════════════ -->
+  <div id="top-stories" class="page active">
+
+    <div class="ticker-strip">
+      <div class="ticker-items">
+      <div class="ticker-item"><span class="ticker-sym">S&P 500</span><span class="ticker-val">7,344.73</span><span class="ticker-chg dn">▼ −3.1% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">NASDAQ</span><span class="ticker-val">24,479.21</span><span class="ticker-chg dn">▼ −3.8% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">DOW</span><span class="ticker-val">50,823.73</span><span class="ticker-chg dn">▼ −1.8% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">10-YR</span><span class="ticker-val">~4.93%</span><span class="ticker-chg fl">topped 5% mid-month</span></div>
+      <div class="ticker-item"><span class="ticker-sym">FED RATE</span><span class="ticker-val">3.75–4.00%</span><span class="ticker-chg up">▲ Dec 9 hike priced</span></div>
+      <div class="ticker-item"><span class="ticker-sym">BRENT OIL</span><span class="ticker-val">~$90</span><span class="ticker-chg dn">▼ ~−19% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">WTI OIL</span><span class="ticker-val">$82.40</span><span class="ticker-chg dn">▼ ~−21% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">GOLD</span><span class="ticker-val">~$3,626</span><span class="ticker-chg dn">▼ 3rd monthly drop</span></div>
+      <div class="ticker-item"><span class="ticker-sym">BTC</span><span class="ticker-val">$59,269</span><span class="ticker-chg dn">▼ −23.6% Nov</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span class="ticker-sym">S&P 500</span><span class="ticker-val">7,344.73</span><span class="ticker-chg dn">▼ −3.1% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">NASDAQ</span><span class="ticker-val">24,479.21</span><span class="ticker-chg dn">▼ −3.8% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">DOW</span><span class="ticker-val">50,823.73</span><span class="ticker-chg dn">▼ −1.8% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">10-YR</span><span class="ticker-val">~4.93%</span><span class="ticker-chg fl">topped 5% mid-month</span></div>
+      <div class="ticker-item"><span class="ticker-sym">FED RATE</span><span class="ticker-val">3.75–4.00%</span><span class="ticker-chg up">▲ Dec 9 hike priced</span></div>
+      <div class="ticker-item"><span class="ticker-sym">BRENT OIL</span><span class="ticker-val">~$90</span><span class="ticker-chg dn">▼ ~−19% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">WTI OIL</span><span class="ticker-val">$82.40</span><span class="ticker-chg dn">▼ ~−21% Nov</span></div>
+      <div class="ticker-item"><span class="ticker-sym">GOLD</span><span class="ticker-val">~$3,626</span><span class="ticker-chg dn">▼ 3rd monthly drop</span></div>
+      <div class="ticker-item"><span class="ticker-sym">BTC</span><span class="ticker-val">$59,269</span><span class="ticker-chg dn">▼ −23.6% Nov</span></div>
+      </div>
+    </div>
+
+    <div class="breaking">
+      <span class="breaking-label">Next Up</span>
+      <span class="breaking-text">Fed decides on rates Wednesday, December 9 — markets price about a 90% chance of a 25bps hike to 4.00–4.25%. November CPI follows on December 10.</span>
+    </div>
+
+    <div class="lead-grid">
+      <div class="lead-story">
+        <div class="lead-kicker">Cover Story · November in Review</div>
+        <h1 class="lead-headline">A Wild November: Election Rally, Tech Slide, Oil Crash — and a Fed Hike on Deck</h1>
+        <p class="lead-deck">Stocks hit their monthly high right after the midterms, fell into correction territory as AI stocks sold off, then bounced hard over Thanksgiving week. The S&P 500 still finished the month down 3.1%.</p>
+        <div class="lead-body">
+          <p>November started with a relief rally. After Democrats won both the House and Senate on November 3, the Dow jumped more than 1,000 points the next morning and the S&P 500 reached its November high of 7,688.62. Investors liked that the result was clear and uncontested.</p>
+          <p>Then the data got in the way. October's jobs report showed 165,000 new jobs — almost three times what economists expected — and October prices rose 0.4%, also above forecasts. Traders quickly priced in another Fed rate hike for December, and the 10-year Treasury yield climbed back above 5%.</p>
+          <p>Higher yields hit expensive tech stocks hardest. On top of that, Nvidia's CEO Jensen Huang resigned on November 12, and even a record $115.8 billion quarter couldn't stop the slide. The S&P 500 bottomed on November 20. Then Huang was reinstated on November 23, and the S&P 500 had its best week since April 2025.</p>
+          <p>Meanwhile, oil had its worst month since 2020 as Gulf supply recovered, while gold and bitcoin both kept falling. The final scorecard for November: S&P 500 −3.1% to 7,344.73, Nasdaq −3.8% to 24,479.21, and Dow −1.8% to 50,823.73.</p>
+        </div>
+        <div class="lead-byline">By <strong>Aman Lathiya</strong>, Secretary &nbsp;·&nbsp; Finance Club NYC &nbsp;·&nbsp; December 1, 2026</div>
+      </div>
+      <div class="sidebar">
+        <div class="sidebar-head">This Month's Briefs</div>
+        <div class="brief">
+          <div class="brief-badge">Politics &amp; Markets · Nov 3–4</div>
+          <a href="#article-midterms" class="brief-title brief-link" onclick="openArticle(event,'article-midterms')">Democrats win both chambers; stocks jump the next day</a>
+          <div class="brief-body">Wall Street rallied on Nov 4 as investors bet a divided government means fewer policy surprises. Oil sank nearly 9% the same day.</div>
+          <a href="#article-midterms" class="brief-more" onclick="openArticle(event,'article-midterms')">Read full story</a>
+        </div>
+        <div class="brief">
+          <div class="brief-badge">Tech · Wild Two Weeks</div>
+          <a href="#article-nvidia" class="brief-title brief-link" onclick="openArticle(event,'article-nvidia')">Jensen Huang out Nov 12, back Nov 23 — with $115.8B revenue in between</a>
+          <div class="brief-body">The world's most important AI chip company went through a leadership crisis and a blowout earnings report in the same month.</div>
+          <a href="#article-nvidia" class="brief-more" onclick="openArticle(event,'article-nvidia')">Read full story</a>
+        </div>
+        <div class="brief">
+          <div class="brief-badge">Commodities · Big Drop</div>
+          <a href="#article-oil" class="brief-title brief-link" onclick="openArticle(event,'article-oil')">Brent falls almost 19%, WTI about 21% in November</a>
+          <div class="brief-body">Peace hopes, the midterm results and recovering Gulf exports pushed oil down from October's six-month high.</div>
+          <a href="#article-oil" class="brief-more" onclick="openArticle(event,'article-oil')">Read full story</a>
+        </div>
+        <div class="brief">
+          <div class="brief-badge">Fed · December 9 Decision</div>
+          <a href="#article-fed" class="brief-title brief-link" onclick="openArticle(event,'article-fed')">Markets price ~90% odds of a 25bps hike on Dec 9</a>
+          <div class="brief-body">October added 165,000 jobs and prices rose faster than expected, so traders now expect the Fed to raise rates again.</div>
+          <a href="#article-fed" class="brief-more" onclick="openArticle(event,'article-fed')">Read full story</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><div class="sec-head-text">More Stories This Month</div><div class="sec-head-line"></div></div>
+    <div class="story-grid">
+      <div class="story-card">
+        <div class="story-badge">Gold</div>
+        <div class="story-title">Gold Falls to a One-Year Low, Down Over 30% From January's Record</div>
+        <div class="story-body">Gold dropped to $3,830.74 an ounce on November 16, its lowest since October 2025 and 31.5% below January's record of $5,594.82, per Reuters. Higher Treasury yields, a stronger dollar and expected rate hikes are the main pressure, since gold pays no interest. It ended November around $3,626, its third straight monthly loss.</div>
+        <div class="story-source">Source: Reuters, BullionVault, Eurasia Business News · Nov 2026</div>
+      </div>
+      <div class="story-card">
+        <div class="story-badge">Crypto</div>
+        <div class="story-title">Bitcoin Sinks 23.6% in November, Below $60,000</div>
+        <div class="story-body">Bitcoin closed November at $59,269 on Binance, down 23.6% from $77,582 and marking its eighth straight weekly loss. It had already fallen 7.3% in October, its weakest October since at least 2016. Crypto has been trading like a high-risk tech stock: when AI shares and rate expectations turned against risk assets, bitcoin fell harder.</div>
+        <div class="story-source">Source: Binance data via Eurasia Business News, CryptoTicker · Nov 30, 2026</div>
+      </div>
+      <div class="story-card">
+        <div class="story-badge">Bonds</div>
+        <div class="story-title">10-Year Treasury Yield Breaks Back Above 5%</div>
+        <div class="story-body">After a post-election rally in bonds, hot inflation and jobs data reversed it. The 10-year yield closed the week of November 13 at about 5.14% and the 2-year jumped 35 basis points that week — a sign traders were repricing the Fed. Yields eased late in the month, ending near 4.93%. Higher yields raise mortgage and loan rates across the economy.</div>
+        <div class="story-source">Source: Stocktwits Weekly Spread, Dow Jones, BabyPips · Nov 2026</div>
+      </div>
+      <div class="story-card">
+        <div class="story-badge">Stocks</div>
+        <div class="story-title">Thanksgiving Week Rebound Trims, But Doesn't Erase, November's Losses</div>
+        <div class="story-body">Stocks fell into correction territory mid-month as AI hardware and software names sold off, with the S&P 500 hitting its monthly low on November 20. Then the S&P 500 had its best week since April 2025 and the Nasdaq rose nearly 7%. Still, for the month the S&P 500 fell 3.1%, the Nasdaq 3.8% and the Dow 1.8%.</div>
+        <div class="story-source">Source: CEO Economy, Dimsum Daily, Fox Business · Nov 30, 2026</div>
+      </div>
+    </div>
+
+    <div class="sources-bar">
+      <span class="sources-label">Sources</span>
+      <span class="source-tag">Reuters</span>
+      <span class="source-tag">Bloomberg</span>
+      <span class="source-tag">CNBC</span>
+      <span class="source-tag">Associated Press</span>
+      <span class="source-tag">Bureau of Labor Statistics</span>
+      <span class="source-tag">Federal Reserve</span>
+      <span class="source-tag">NVIDIA / SEC</span>
+      <span class="source-tag">Fox Business</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FULL ARTICLES ═══════════════════ -->
+  <div id="article-midterms" class="page article-page">
+    <article class="article">
+      <button class="back-btn" onclick="goHome(event)">← Back to Top Stories</button>
+      <div class="article-kicker">Politics &amp; Markets · Nov 3–4</div>
+      <h1 class="article-headline">Midterms Shake Up Washington — Markets Rally, Then Refocus</h1>
+      <p class="article-deck">Democrats took control of both the House and the Senate on November 3. Investors treated the clear result as a relief, but the rally faded within days.</p>
+      <div class="article-byline">By <strong>Aman Lathiya</strong>, Secretary &nbsp;·&nbsp; Finance Club NYC &nbsp;·&nbsp; December 1, 2026</div>
+      <div class="article-stats"><div class="article-stat"><div class="article-stat-val">Nov 3</div><div class="article-stat-label">Election Day</div></div><div class="article-stat"><div class="article-stat-val">Both</div><div class="article-stat-label">House &amp; Senate flipped</div></div><div class="article-stat"><div class="article-stat-val">+1,325</div><div class="article-stat-label">Dow points, Nov 4 intraday</div></div><div class="article-stat"><div class="article-stat-val">−8.7%</div><div class="article-stat-label">Brent crude on Nov 4</div></div></div>
+      <div class="article-body"><p>On Tuesday, November 3, Democrats won control of both the House of Representatives and the Senate in the midterm elections. That moves Washington from one-party Republican control to a divided government for the last two years of President Trump's term.</p>
+ <h3>How markets reacted</h3>
+ <p>Stocks surged the next morning. By 11:15 a.m. on November 4, the Dow was up 1,325 points (2.6%) and the S&P 500 was up 1.5%. President Trump's post saying he would accept the results helped too, since it removed the risk of a long, contested count. Analysts called it a "relief" rally: markets like certainty, and a clear result gave them that.</p>
+ <p>The S&P 500 hit its high for the month, 7,688.62, right after the election. It didn't last. By mid-month the index had given back all of it as tech stocks sold off.</p>
+ <h3>Winners and losers on the day</h3>
+ <p>Amazon, Meta and Alphabet rose, along with healthcare and clean energy stocks. Defense stocks pulled back, and chipmakers dropped, with the PHLX Semiconductor Index down 3.6%. Oil was the biggest mover: Brent crude fell 8.7% to $94.42 as traders bet the White House would face more pressure to end the war with Iran.</p>
+ <h3>Why it matters going forward</h3>
+ <p>Divided government usually means fewer big laws get passed. For markets, that can be a plus (less surprise) or a minus (less stimulus). Most strategists, including Morgan Stanley before the vote, pointed out that the White House still controls the issues markets care about most, like tariffs and foreign policy.</p></div>
+      <div class="article-callout"><div class="article-callout-title">What to watch</div><p>History says the S&P 500 has risen in the six months after every midterm since 1950, but past patterns are not promises, and valuations are high this time. Watch how the new Congress handles spending and the debt ceiling in 2027 — that feeds straight into Treasury yields.</p></div>
+      <div class="sources-bar"><span class="sources-label">Sources</span><span class="source-tag">Associated Press</span><span class="source-tag">Reuters</span><span class="source-tag">Morningstar</span><span class="source-tag">Al Jazeera</span><span class="source-tag">Fox Business</span></div>
+      <div class="article-nav">
+        <a href="#article-fed" onclick="openArticle(event,'article-fed')">Previous: Hot Jobs and Inflation Data Lock In a December Rate Hike</a>
+        <a href="#article-nvidia" onclick="openArticle(event,'article-nvidia')">Next: Nvidia's CEO Resigns, Posts a Record Quarter, Then Gets Reinstated</a>
+      </div>
+    </article>
+  </div>
+  <div id="article-nvidia" class="page article-page">
+    <article class="article">
+      <button class="back-btn" onclick="goHome(event)">← Back to Top Stories</button>
+      <div class="article-kicker">Tech · Wild Two Weeks</div>
+      <h1 class="article-headline">Nvidia's CEO Resigns, Posts a Record Quarter, Then Gets Reinstated</h1>
+      <p class="article-deck">In eleven days, Nvidia lost its founder CEO, reported revenue that doubled from a year ago, and then brought him back. Here's the timeline and why it moved the whole market.</p>
+      <div class="article-byline">By <strong>Aman Lathiya</strong>, Secretary &nbsp;·&nbsp; Finance Club NYC &nbsp;·&nbsp; December 1, 2026</div>
+      <div class="article-stats"><div class="article-stat"><div class="article-stat-val">$115.8B</div><div class="article-stat-label">Q3 revenue (+103% y/y)</div></div><div class="article-stat"><div class="article-stat-val">$130B</div><div class="article-stat-label">Next-quarter forecast</div></div><div class="article-stat"><div class="article-stat-val">Nov 12</div><div class="article-stat-label">Huang resigns</div></div><div class="article-stat"><div class="article-stat-val">Nov 23</div><div class="article-stat-label">Huang reinstated</div></div></div>
+      <div class="article-body"><p>On November 12, Nvidia announced that co-founder Jensen Huang had resigned as president and CEO after 33 years, effective immediately. The resignation followed reports about his personal conduct, including one relationship that raised national-security questions. The board had opened an independent investigation on November 8. CFO Colette Kress became interim CEO, and Harvey C. Jones became the company's first-ever board chair.</p>
+ <h3>A record quarter anyway</h3>
+ <p>On November 17, Nvidia reported fiscal third-quarter revenue of $115.8 billion, up 103% from a year earlier and well above the roughly $109 billion analysts expected. Data center revenue alone was $107.6 billion. The company guided to about $130 billion for the next quarter, without counting any data center sales to China.</p>
+ <p>The market wasn't impressed for long. The S&P 500 opened higher the next day, then faded as Nvidia turned lower, closing down for a fifth straight session. AI hardware and software stocks had already been sliding for weeks on worries about how much companies are spending on AI.</p>
+ <h3>The comeback</h3>
+ <p>Huang said on November 17 he would be "honored" to return if the board asked. On November 23, the board voted unanimously to reinstate him as CEO and director, saying it was satisfied with his candor and ability to lead. That same week, the S&P 500 posted its best weekly gain since April 2025.</p></div>
+      <div class="article-callout"><div class="article-callout-title">Why this matters for finance students</div><p>This is a textbook case of "key person risk" — when a company's value is closely tied to one leader. Notice how one stock's news moved the entire index: Nvidia is so large that its swings can drag or lift the S&P 500. Also notice that great earnings don't guarantee a stock goes up if expectations were already sky-high.</p></div>
+      <div class="sources-bar"><span class="sources-label">Sources</span><span class="source-tag">NVIDIA / SEC 8-K filings</span><span class="source-tag">Reuters</span><span class="source-tag">Fortune</span><span class="source-tag">TheStreet</span><span class="source-tag">StockTitan</span></div>
+      <div class="article-nav">
+        <a href="#article-midterms" onclick="openArticle(event,'article-midterms')">Previous: Midterms Shake Up Washington — Markets Rally, Then Refocus</a>
+        <a href="#article-oil" onclick="openArticle(event,'article-oil')">Next: Oil Has Its Worst Month Since 2020</a>
+      </div>
+    </article>
+  </div>
+  <div id="article-oil" class="page article-page">
+    <article class="article">
+      <button class="back-btn" onclick="goHome(event)">← Back to Top Stories</button>
+      <div class="article-kicker">Commodities · Big Drop</div>
+      <h1 class="article-headline">Oil Has Its Worst Month Since 2020</h1>
+      <p class="article-deck">Crude ended October at a six-month high above $110. By the end of November it was around $90 — the steepest monthly drop since the start of the COVID pandemic.</p>
+      <div class="article-byline">By <strong>Aman Lathiya</strong>, Secretary &nbsp;·&nbsp; Finance Club NYC &nbsp;·&nbsp; December 1, 2026</div>
+      <div class="article-stats"><div class="article-stat"><div class="article-stat-val">~−19%</div><div class="article-stat-label">Brent, November</div></div><div class="article-stat"><div class="article-stat-val">~−21%</div><div class="article-stat-label">WTI, November</div></div><div class="article-stat"><div class="article-stat-val">−16%</div><div class="article-stat-label">Brent's worst week since 2020</div></div><div class="article-stat"><div class="article-stat-val">1.7M bpd</div><div class="article-stat-label">IEA's Q4 supply surplus</div></div></div>
+      <div class="article-body"><p>Oil prices fell hard in November. According to Reuters, Brent crude dropped just under 19% for the month and WTI, the US benchmark, fell nearly 21% — the steepest monthly decline since March 2020. On November 30, WTI settled at $82.40 and the February Brent contract at about $90.44.</p>
+ <h3>What pushed prices down</h3>
+ <p>Three things. First, diplomacy: on November 2, Brent fell more than 7% as Qatari mediation raised hopes for an end to the US-Israeli war with Iran. Second, the midterms: Brent fell another 8.7% on November 4 as traders bet the administration would face pressure to wind the war down. That added up to a 16% weekly drop, the sharpest since the start of the pandemic.</p>
+ <p>Third, and most important, supply came back. Saudi Arabia told OPEC its October production rose 26%, Gulf exports through the Strait of Hormuz recovered, and the International Energy Agency flipped its forecast from a shortage to a surplus of 1.7 million barrels a day in the fourth quarter.</p>
+ <h3>It wasn't a straight line</h3>
+ <p>Prices bounced several times when talks stalled or when there were new attacks on tankers and Saudi energy sites. That's the pattern to remember: oil is still very sensitive to headlines from the Middle East.</p></div>
+      <div class="article-callout"><div class="article-callout-title">What this means for you</div><p>Cheaper crude usually reaches the gas pump within a few weeks, which helps with holiday travel costs. For investors, falling oil should eventually cool inflation — but it didn't show up in October's CPI yet, because that report covers prices before most of this drop.</p></div>
+      <div class="sources-bar"><span class="sources-label">Sources</span><span class="source-tag">Reuters</span><span class="source-tag">Bloomberg</span><span class="source-tag">International Energy Agency</span><span class="source-tag">OilPrice.com</span><span class="source-tag">Trading Economics</span></div>
+      <div class="article-nav">
+        <a href="#article-nvidia" onclick="openArticle(event,'article-nvidia')">Previous: Nvidia's CEO Resigns, Posts a Record Quarter, Then Gets Reinstated</a>
+        <a href="#article-fed" onclick="openArticle(event,'article-fed')">Next: Hot Jobs and Inflation Data Lock In a December Rate Hike</a>
+      </div>
+    </article>
+  </div>
+  <div id="article-fed" class="page article-page">
+    <article class="article">
+      <button class="back-btn" onclick="goHome(event)">← Back to Top Stories</button>
+      <div class="article-kicker">Fed · December 9 Decision</div>
+      <h1 class="article-headline">Hot Jobs and Inflation Data Lock In a December Rate Hike</h1>
+      <p class="article-deck">Two strong reports in one week changed the conversation from "will the Fed hike?" to "how much?"</p>
+      <div class="article-byline">By <strong>Aman Lathiya</strong>, Secretary &nbsp;·&nbsp; Finance Club NYC &nbsp;·&nbsp; December 1, 2026</div>
+      <div class="article-stats"><div class="article-stat"><div class="article-stat-val">+165K</div><div class="article-stat-label">October jobs (vs ~60K expected)</div></div><div class="article-stat"><div class="article-stat-val">4.1%</div><div class="article-stat-label">Unemployment rate</div></div><div class="article-stat"><div class="article-stat-val">+0.4%</div><div class="article-stat-label">October CPI, month over month</div></div><div class="article-stat"><div class="article-stat-val">~90%</div><div class="article-stat-label">Odds of a Dec 9 hike</div></div></div>
+      <div class="article-body"><p>At its October 28 meeting, the Fed held rates at 3.75–4.00% in a 10–2 vote, with two officials pushing for a hike. Two November data releases made the case for raising rates much stronger.</p>
+ <h3>Jobs came in hot</h3>
+ <p>On November 6, the Labor Department reported the economy added 165,000 jobs in October — far above the roughly 59,000–65,000 economists expected and well above the 48,000 monthly average over the past year. Unemployment dipped to 4.1%. Professional and business services led with 70,000 jobs, followed by health care with 42,000. Wages, though, rose only 3.1% from a year earlier.</p>
+ <h3>Inflation stayed sticky</h3>
+ <p>On November 10, October's Consumer Price Index showed prices rose 0.4% for the month, above the 0.3% forecast. Core prices (excluding food and energy) rose 0.3% versus 0.2% expected. Shelter made up more than 30% of the increase. There's no yearly inflation number this time, because the 2025 government shutdown meant October 2025 prices were never collected. The last annual reading was 3.7% in September.</p>
+ <h3>What markets expect now</h3>
+ <p>After the two reports and hawkish comments from several Fed officials, interest rate futures priced more than a 90% chance of a quarter-point hike at the December 8–9 meeting, with a small chance of a bigger half-point move. The 10-year Treasury yield climbed back above 5%, and gold fell to its lowest level in over a year.</p></div>
+      <div class="article-callout"><div class="article-callout-title">Dates to watch</div><p>Friday, Dec 4: November jobs report. Wednesday, Dec 9: Fed decision plus a new dot plot. Thursday, Dec 10: November CPI — released the day after the Fed decides. If you have a credit card balance, a hike means your APR likely goes up again in the next billing cycle or two.</p></div>
+      <div class="sources-bar"><span class="sources-label">Sources</span><span class="source-tag">Bureau of Labor Statistics</span><span class="source-tag">Federal Reserve</span><span class="source-tag">CNBC</span><span class="source-tag">ABC News</span><span class="source-tag">CME FedWatch</span><span class="source-tag">Kalshi</span></div>
+      <div class="article-nav">
+        <a href="#article-oil" onclick="openArticle(event,'article-oil')">Previous: Oil Has Its Worst Month Since 2020</a>
+        <a href="#article-midterms" onclick="openArticle(event,'article-midterms')">Next: Midterms Shake Up Washington — Markets Rally, Then Refocus</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- ═══════════════════ MARKETS ═══════════════════ -->
+  <div id="markets" class="page">
+
+    <div class="sec-head" style="margin-top:0"><div class="sec-head-text">Markets Deep Dive — November 2026</div><div class="sec-head-line"></div></div>
+
+    <div class="breaking">
+      <span class="breaking-label">Close</span>
+      <span class="breaking-text">Data as of market close Monday, November 30, 2026. All three major indexes finished November lower despite a strong Thanksgiving-week rebound.</span>
+    </div>
+
+    <div class="markets-grid">
+
+      <div class="mcard">
+        <div class="mcard-title"><span class="mcard-icon">📈</span> Equities</div>
+        <div class="mcard-stat"><span class="mcard-label">S&P 500</span><span><span class="mcard-value">7,344.73</span> &nbsp;<span class="mcard-chg dn">−3.1% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">NASDAQ Comp.</span><span><span class="mcard-value">24,479.21</span> &nbsp;<span class="mcard-chg dn">−3.8% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Dow Jones</span><span><span class="mcard-value">50,823.73</span> &nbsp;<span class="mcard-chg dn">−1.8% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Russell 2000</span><span><span class="mcard-value">2,751.26</span> &nbsp;<span class="mcard-chg fl">Nov 30 close</span></span></div>
+        <div class="mcard-desc">A round trip: the S&P 500 hit 7,688.62 right after the midterms, slid to its monthly low on November 20 as AI hardware and software stocks sold off, then rallied hard over Thanksgiving week. Communication services was the best sector for the month. Q3 earnings were strong — about 82–84% of S&P 500 companies beat estimates — but rising yields weighed on valuations.</div>
+      </div>
+
+      <div class="mcard">
+        <div class="mcard-title"><span class="mcard-icon">🏦</span> Rates &amp; the Fed</div>
+        <div class="mcard-stat"><span class="mcard-label">Fed Funds Rate</span><span><span class="mcard-value">3.75–4.00%</span> &nbsp;<span class="mcard-chg fl">Held Oct 28</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Next Meeting</span><span><span class="mcard-value">Dec 8–9</span> &nbsp;<span class="mcard-chg up">~90% hike odds</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">10-Year Treasury</span><span><span class="mcard-value">~4.93%</span> &nbsp;<span class="mcard-chg fl">5.14% on Nov 13</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">October CPI</span><span><span class="mcard-value">+0.4% m/m</span> &nbsp;<span class="mcard-chg up">above 0.3% est.</span></span></div>
+        <div class="mcard-desc">Strong October jobs (+165K) and hotter-than-expected inflation flipped the December debate. Futures went from about 67% hike odds on November 5 to near-certainty by mid-month, and some officials have floated a 50bps move. A hike would take the range to 4.00–4.25%. Two-year yields jumped the most, which is the bond market's way of repricing the Fed.</div>
+      </div>
+
+      <div class="mcard">
+        <div class="mcard-title"><span class="mcard-icon">🛢️</span> Commodities</div>
+        <div class="mcard-stat"><span class="mcard-label">Brent Crude (Feb)</span><span><span class="mcard-value">~$90.44</span> &nbsp;<span class="mcard-chg dn">~−19% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">WTI Crude</span><span><span class="mcard-value">$82.40</span> &nbsp;<span class="mcard-chg dn">~−21% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Gold (spot)</span><span><span class="mcard-value">~$3,626</span> &nbsp;<span class="mcard-chg dn">1-yr low Nov 16</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Gold vs. Jan record</span><span><span class="mcard-value">$5,594.82</span> &nbsp;<span class="mcard-chg dn">−31.5% at Nov 16 low</span></span></div>
+        <div class="mcard-desc">Oil had its steepest monthly drop since March 2020 as Gulf exports recovered and peace talks raised hopes of an end to the Iran war. The IEA now sees a 1.7 million barrel-a-day surplus this quarter. Gold is on track for its worst year since 2015 as higher real yields make a non-interest-paying asset less attractive.</div>
+      </div>
+
+      <div class="mcard">
+        <div class="mcard-title"><span class="mcard-icon">₿</span> Crypto &amp; Dollar</div>
+        <div class="mcard-stat"><span class="mcard-label">Bitcoin (BTC)</span><span><span class="mcard-value">$59,269</span> &nbsp;<span class="mcard-chg dn">−23.6% Nov</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">BTC Losing Streak</span><span><span class="mcard-value">8 weeks</span> &nbsp;<span class="mcard-chg dn">straight</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">Dollar Index (DXY)</span><span><span class="mcard-value">~103</span> &nbsp;<span class="mcard-chg up">mid-Nov, near 2026 highs</span></span></div>
+        <div class="mcard-stat"><span class="mcard-label">VIX (fear gauge)</span><span><span class="mcard-value">21.96</span> &nbsp;<span class="mcard-chg dn">Nov 30</span></span></div>
+        <div class="mcard-desc">Bitcoin fell below $60,000 and closed November down 23.6% after a 7.3% drop in October. It has been moving with high-risk tech stocks, not acting as a safe haven. The dollar stayed strong on the back of higher US yields, which also pressures gold and foreign currencies.</div>
+      </div>
+
+    </div>
+
+    <div class="sec-head"><div class="sec-head-text">What This Means for Finance Students</div><div class="sec-head-line"></div></div>
+    <div style="background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);padding:20px 22px;margin-bottom:28px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Your Wallet</div>
+          <div style="font-size:13px;color:var(--ink-soft);line-height:1.7;">Gas should get cheaper as oil's November drop works through to the pump. But borrowing is about to get more expensive again if the Fed hikes on December 9 — credit card APRs track the Fed's rate. If you carry a balance into the holidays, paying it down before January is one of the best "returns" you can get.</div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Interview Talking Points</div>
+          <div style="font-size:13px;color:var(--ink-soft);line-height:1.7;">Be ready to explain: why a strong jobs report can push stocks <em>down</em> (it raises the chance of rate hikes); why gold falls when real yields rise; what "key person risk" means using Nvidia; and why the 2-year yield moves more than the 10-year when the Fed outlook changes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sources-bar">
+      <span class="sources-label">Sources</span>
+      <span class="source-tag">Reuters</span>
+      <span class="source-tag">Bloomberg</span>
+      <span class="source-tag">CME FedWatch</span>
+      <span class="source-tag">Investrade</span>
+      <span class="source-tag">Portfolio Terminal</span>
+      <span class="source-tag">Trading Economics</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ OPPORTUNITIES ═══════════════════ -->
+  <div id="opportunities" class="page">
+    <div class="sec-head" style="margin-top:0"><div class="sec-head-text">Opportunity Corner</div><div class="sec-head-line"></div></div>
+    <div class="opp-grid">
+      <div class="opp-card"><div class="opp-badge">Internship</div><div class="opp-title">Bank of America — Global IB Summer Analyst 2027</div><div class="opp-sub">Investment Banking · NYC · Applications open now via BofA careers portal</div></div>
+      <div class="opp-card"><div class="opp-badge">Internship</div><div class="opp-title">Barclays — Banking Analyst Summer 2027</div><div class="opp-sub">Investment Banking · Chicago & NYC · Apply via Barclays early careers site</div></div>
+      <div class="opp-card"><div class="opp-badge">Certification</div><div class="opp-title">Bloomberg Market Concepts (BMC)</div><div class="opp-sub">Free 8–12 hr cert · Covers economics, currencies, fixed income & equities · Recognized by top employers · Free via NYIT Terminal</div></div>
+      <div class="opp-card"><div class="opp-badge">Certification</div><div class="opp-title">Bloomberg ESG Certification</div><div class="opp-sub">Sustainable finance credential · Growing demand · Free via NYIT Bloomberg Terminal</div></div>
+      <div class="opp-card"><div class="opp-badge">Student Deal</div><div class="opp-title">Wall Street Journal — $24/year Student Plan</div><div class="opp-sub">Full digital access · 90% off standard price · Requires valid .edu email at wsj.com/student</div></div>
+      <div class="opp-card"><div class="opp-badge">Resource</div><div class="opp-title">CFA Level I Study Materials</div><div class="opp-sub">Free via NYIT library · Start building toward the gold standard in investment credentials</div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ CLUB EVENTS ═══════════════════ -->
+  <div id="club-events" class="page">
+    <div class="sec-head" style="margin-top:0"><div class="sec-head-text">Club Events — November 2026</div><div class="sec-head-line"></div></div>
+    <div class="update-box">
+      <div class="update-title">This Month at Finance Club</div>
+      <div class="update-body">
+        <div class="event-row"><span class="event-date">Nov 10</span><div><div class="event-name">Monopoly Event</div><div class="event-loc">12:45–2:00 PM</div></div></div>
+        <div class="event-row"><span class="event-date">Nov 17</span><div><div class="event-name">Panel Discussion with Alumni &amp; Industry Professionals</div><div class="event-loc">16 West, 11th Floor · 12:45–2:30 PM</div></div></div>
+      </div>
+    </div>
+    <div class="sec-head"><div class="sec-head-text">Market Dates to Watch — December</div><div class="sec-head-line"></div></div>
+    <div class="update-box">
+      <div class="update-body">
+        <div class="event-row"><span class="event-date">Dec 4</span><div><div class="event-name">November Jobs Report</div><div class="event-loc">Bureau of Labor Statistics · 8:30 AM ET</div></div></div>
+        <div class="event-row"><span class="event-date">Dec 9</span><div><div class="event-name">Fed Rate Decision + New Dot Plot</div><div class="event-loc">FOMC statement 2:00 PM ET · Chair Warsh press conference follows</div></div></div>
+        <div class="event-row"><span class="event-date">Dec 10</span><div><div class="event-name">November CPI Inflation Report</div><div class="event-loc">Bureau of Labor Statistics · 8:30 AM ET</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SPOTLIGHT ═══════════════════ -->
+  <div id="spotlight" class="page">
+    <div class="sec-head" style="margin-top:0"><div class="sec-head-text">Spotlight — A Thank You to Our Founder</div><div class="sec-head-line"></div></div>
+    <div class="spotlight">
+      <div class="avatar">LB</div>
+      <div>
+        <div class="spot-name">Lily Bayaraa</div>
+        <div class="spot-role">Founder &amp; Outgoing President, Finance Club &nbsp;·&nbsp; School of Management &nbsp;·&nbsp; New York Institute of Technology</div>
+        <div class="spot-bio">
+          <p>Lily Bayaraa is a student at the New York Institute of Technology's School of Management and the founder and outgoing president of the Finance Club. Driven by her passion for finance, leadership, and community building, she established the club with a simple vision: to bring students together and create a welcoming space where everyone feels they belong.</p>
+          <p style="margin-top:10px">She envisioned the Finance Club as a bridge connecting students across the School of Management and the wider university community. Her goal was to make finance approachable to everyone, regardless of their background or experience, while encouraging financial literacy, professional development, and meaningful connections.</p>
+          <p style="margin-top:10px">Through networking events, professional panels, company tours, and interactive activities, Lily worked to create opportunities for students to learn, connect, and explore the world of finance beyond the classroom.</p>
+          <p style="margin-top:10px">Looking back, Lily acknowledges that she was not able to accomplish every goal she initially envisioned. With a limited amount of time, there were still many ideas she hoped to bring to life. However, she is incredibly grateful for everything the club has achieved. One of her proudest moments was seeing the Finance Club recognized as <strong>Club of the Month</strong> within its first two months of establishment. For a newly founded organization, this recognition was especially meaningful and served as a reminder that even a small initiative can make a lasting impact when people come together with a shared purpose.</p>
+          <p style="margin-top:10px">Above all, Lily expresses her deepest gratitude to the Finance Club's executive board members, whose dedication, time, and commitment helped turn her vision into reality. She is equally thankful to the faculty, advisors, students, and everyone who supported the club, attended its events, and believed in what the organization could become. She recognizes that building a community is never a one-person accomplishment, and that every contribution, no matter how small, played a part in shaping the club's journey.</p>
+          <p style="margin-top:10px">Her message to fellow students is simple: <strong>Do not wait for an opportunity to exist; sometimes, you have to be the one to create it.</strong> A simple idea, a willingness to take the first step, and the support of the people around you can turn something that once existed only as a vision into a community that makes a difference.</p>
+        </div>
+      </div>
+    </div>
+    <div class="article-callout" style="margin-top:18px">
+      <div class="article-callout-title">A note from Lily</div>
+      <p style="font-family:'Libre Baskerville',serif;font-style:italic">"Thank you, Finance Club, for allowing me to be part of this journey. It was an honor to serve as your President. I may be leaving this position, but I will always be proud of what we built together."</p>
+      <p style="margin-top:8px;font-size:13px">— Lily Bayaraa</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ FINANCE TIP ═══════════════════ -->
+  <div id="finance-tip" class="page">
+    <div class="sec-head" style="margin-top:0"><div class="sec-head-text">Finance Tip of the Month</div><div class="sec-head-line"></div></div>
+    <div class="tip-box">
+      <div class="tip-num">#3</div>
+      <div>
+        <div class="tip-label">November 2026 — Before Holiday Shopping</div>
+        <div class="tip-text">"Look up your credit card's APR before you shop this month. If the Fed hikes on December 9, that rate will likely go up again soon after. A $1,000 holiday balance at around 25% APR costs roughly $20 a month in interest if you only pay it down slowly. Set a holiday budget, pay with a card only what you can clear by the due date, and be careful with buy-now-pay-later — small payments across several apps add up fast."</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-inner">
+    <div>
+      <a href="#top-stories" class="footer-brand home-link" onclick="goHome(event)" title="Go to Top Stories">The Finance Ledger</a>
+      <div class="footer-sub">Finance Club NYC &nbsp;·&nbsp; New York Institute of Technology &nbsp;·&nbsp; School of Management &nbsp;·&nbsp; Published monthly</div>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:financenyc@nyit.edu?subject=Story Submission for The Finance Ledger">Submit a Story</a>
+      <a href="mailto:financenyc@nyit.edu?subject=Contact - The Finance Ledger">Contact</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Open a full article from a Today's Briefs headline
+  function openArticle(e, id) {
+    if (e) e.preventDefault();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    // keep Top Stories highlighted since articles belong to it
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
+    document.querySelector('.nav-item').classList.add('on');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Clicking "The Finance Ledger" (masthead or footer) returns to Top Stories
+  function goHome(e) {
+    if (e) e.preventDefault();
+    const firstTab = document.querySelector('.nav-item');
+    showPage('top-stories', firstTab);
+    firstTab.scrollIntoView({block: 'nearest', inline: 'start'});
+  }
+</script>
+</body>
+</html>
